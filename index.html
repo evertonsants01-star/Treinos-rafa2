@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 90 Dias - Rafaella Ferreira</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff4b8b;
+            --secondary: #6a5af9;
+            --accent: #42e2b8;
+            --dark: #2d3436;
+            --light: #f7f7f7;
+            --gray: #dfe6e9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 15px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            opacity: 0.1;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><text x="50%" y="50%" font-size="50" text-anchor="middle" dominant-baseline="middle" fill="white">💪</text></svg>');
+        }
+        
+        .greeting {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .greeting i {
+            margin-right: 10px;
+        }
+        
+        .date-time {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-right: 15px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+        
+        .app-content {
+            display: none;
+        }
+        
+        .app-content.active {
+            display: block;
+        }
+        
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+        
+        .phases {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .phase {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 0 5px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .phase.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .phase-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .phase-title {
+            font-size: 0.9rem;
+        }
+        
+        .week-container {
+            margin-top: 20px;
+        }
+        
+        .week-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .week-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .days {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .day {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .day.active {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .day.completed {
+            border: 2px solid var(--success);
+        }
+        
+        .day-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .day-name {
+            font-size: 0.9rem;
+        }
+        
+        .workout-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .workout-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .workout-title i {
+            margin-right: 10px;
+        }
+        
+        .workout-info {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .workout-info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .workout-info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .exercises {
+            margin-top: 20px;
+        }
+        
+        .exercise {
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--light);
+            margin-bottom: 15px;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .exercise-sets {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .set {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .set-info {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .set-number {
+            font-weight: 600;
+        }
+        
+        .set-check {
+            width: 25px;
+            height: 25px;
+            border: 2px solid var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .set-check.checked {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .motivation {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .motivation-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+        
+        .motivation-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .motivation-text {
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        .completed-workout {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .completed-workout:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .completed-workout:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--dark);
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            opacity: 1;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            font-size: 0.8rem;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 90%;
+            width: 400px;
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .modal-text {
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .modal-button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .modal-button.confirm {
+            background: var(--success);
+            color: white;
+        }
+        
+        .modal-button.cancel {
+            background: var(--gray);
+            color: var(--dark);
+        }
+        
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .achievement {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .achievement.unlocked {
+            border: 2px solid var(--success);
+        }
+        
+        .achievement.locked {
+            opacity: 0.6;
+        }
+        
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--warning);
+        }
+        
+        .achievement.locked .achievement-icon {
+            color: var(--gray);
+        }
+        
+        .achievement-title {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+        
+        .stats-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .stat:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .days {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .achievements-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .days {
+                grid-template-columns: 1fr;
+            }
+            
+            .phases {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .phase {
+                margin: 0;
+            }
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <div class="greeting">
+                <i class="fas fa-sun" id="greeting-icon"></i>
+                <span id="greeting-text">Bom dia,</span>
+            </div>
+            <div class="date-time" id="date-time">Segunda-feira, 01 de Janeiro de 2023 - 00:00</div>
+            <div class="user-info">
+                <div class="avatar">RF</div>
+                <div class="user-name">Rafaella Ferreira</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ABA INÍCIO -->
+        <div class="app-content active" id="home-content">
+            <div class="progress-container">
+                <div class="progress-title">
+                    <h2>Progresso do Desafio</h2>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="completed-days">0 dias completos</span>
+                    <span id="remaining-days">90 dias restantes</span>
+                </div>
+            </div>
+
+            <div class="motivation">
+                <div class="motivation-icon">💪</div>
+                <div class="motivation-title">Motivação do Dia</div>
+                <div class="motivation-text" id="motivation-text">Carregando...</div>
+            </div>
+
+            <div class="phases">
+                <div class="phase active" data-phase="1">
+                    <div class="phase-number">1</div>
+                    <div class="phase-title">Adaptação</div>
+                </div>
+                <div class="phase" data-phase="2">
+                    <div class="phase-number">2</div>
+                    <div class="phase-title">Intensificação</div>
+                </div>
+                <div class="phase" data-phase="3">
+                    <div class="phase-number">3</div>
+                    <div class="phase-title">Explosão Final</div>
+                </div>
+            </div>
+
+            <div class="week-container">
+                <div class="week-title">
+                    <i class="fas fa-calendar-week"></i>
+                    <span id="week-title">Semana 1 - Dias 1 a 7</span>
+                </div>
+                <div class="days" id="days-container">
+                    <!-- Dias serão gerados via JavaScript -->
+                </div>
+            </div>
+
+            <div class="workout-detail" id="workout-detail">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA PROGRESSO -->
+        <div class="app-content" id="progress-content">
+            <div class="progress-container">
+                <div class="progress-title">
+                    <h2>Seu Progresso</h2>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="detailed-progress-fill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="detailed-completed-days">0 dias completos</span>
+                    <span id="detailed-remaining-days">90 dias restantes</span>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <h2>Estatísticas</h2>
+                <div class="stat">
+                    <span class="stat-label">Dias consecutivos:</span>
+                    <span class="stat-value" id="consecutive-days">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Taxa de conclusão:</span>
+                    <span class="stat-value" id="completion-rate">0%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Próxima conquista:</span>
+                    <span class="stat-value" id="next-achievement">7 dias</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Dias restantes:</span>
+                    <span class="stat-value" id="days-remaining">90</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA CONQUISTAS -->
+        <div class="app-content" id="achievements-content">
+            <h2 class="week-title"><i class="fas fa-trophy"></i> Suas Conquistas</h2>
+            
+            <div class="achievements-container" id="achievements-container">
+                <!-- Conquistas serão geradas via JavaScript -->
+            </div>
+        </div>
+
+        <!-- ABA CONFIGURAÇÕES -->
+        <div class="app-content" id="settings-content">
+            <h2 class="week-title"><i class="fas fa-cog"></i> Configurações</h2>
+            
+            <div class="stats-container">
+                <h3>Dados do Usuário</h3>
+                <div class="stat">
+                    <span class="stat-label">Nome:</span>
+                    <span class="stat-value">Rafaella Ferreira</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Data de início:</span>
+                    <span class="stat-value" id="start-date">01/01/2023</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Data de término:</span>
+                    <span class="stat-value" id="end-date">01/04/2023</span>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <h3>Ações</h3>
+                <button class="completed-workout" id="reset-button">Reiniciar Desafio</button>
+                <button class="completed-workout" id="export-button">Exportar Dados</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" data-target="home-content">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </div>
+        <div class="nav-item" data-target="progress-content">
+            <i class="fas fa-chart-line"></i>
+            <span>Progresso</span>
+        </div>
+        <div class="nav-item" data-target="achievements-content">
+            <i class="fas fa-trophy"></i>
+            <span>Conquistas</span>
+        </div>
+        <div class="nav-item" data-target="settings-content">
+            <i class="fas fa-cog"></i>
+            <span>Configurações</span>
+        </div>
+    </div>
+
+    <div class="modal" id="congrats-modal">
+        <div class="modal-content">
+            <div class="modal-title">Parabéns! 🎉</div>
+            <div class="modal-text" id="modal-text">Você completou o treino de hoje! Continue assim rumo aos seus objetivos!</div>
+            <div class="modal-buttons">
+                <button class="modal-button confirm" id="modal-confirm">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados completos dos treinos
+        const workoutPlan = {
+            phase1: {
+                title: "Adaptação e Base",
+                cardio: "Bike 15 min moderada + Esteira 20 min caminhada inclinada (6 km/h, inclinação 10%)",
+                weeks: {
+                    1: {
+                        days: {
+                            1: {
+                                name: "Pernas & Glúteo",
+                                exercises: [
+                                    { name: "Agachamento livre", sets: 4, reps: 12 },
+                                    { name: "Leg press", sets: 4, reps: 12 },
+                                    { name: "Afundo (passada)", sets: 3, reps: 12, notes: "cada perna" },
+                                    { name: "Cadeira extensora", sets: 3, reps: 15 },
+                                    { name: "Elevação pélvica (glúteo)", sets: 4, reps: 15 }
+                                ]
+                            },
+                            2: {
+                                name: "Peito & Tríceps",
+                                exercises: [
+                                    { name: "Supino reto barra", sets: 4, reps: 12 },
+                                    { name: "Supino inclinado halteres", sets: 3, reps: 12 },
+                                    { name: "Crucifixo reto", sets: 3, reps: 15 },
+                                    { name: "Tríceps corda", sets: 4, reps: 12 },
+                                    { name: "Tríceps francês", sets: 3, reps: 12 }
+                                ]
+                            },
+                            3: {
+                                name: "Costas & Bíceps",
+                                exercises: [
+                                    { name: "Puxada frente", sets: 4, reps: 12 },
+                                    { name: "Remada curvada", sets: 4, reps: 12 },
+                                    { name: "Pulldown triângulo", sets: 3, reps: 12 },
+                                    { name: "Rosca direta", sets: 4, reps: 12 },
+                                    { name: "Rosca martelo", sets: 3, reps: 12 }
+                                ]
+                            },
+                            4: {
+                                name: "Pernas (Quadríceps ênfase)",
+                                exercises: [
+                                    { name: "Agachamento smith", sets: 4, reps: 12 },
+                                    { name: "Cadeira extensora", sets: 4, reps: "até falha" },
+                                    { name: "Agachamento sumô halter", sets: 3, reps: 12 },
+                                    { name: "Stiff", sets: 3, reps: 12 },
+                                    { name: "Avanço andando", sets: 3, reps: 12 }
+                                ]
+                            },
+                            5: {
+                                name: "Ombros & Abdômen",
+                                exercises: [
+                                    { name: "Desenvolvimento militar", sets: 4, reps: 12 },
+                                    { name: "Elevação lateral", sets: 4, reps: 12 },
+                                    { name: "Elevação frontal", sets: 3, reps: 12 },
+                                    { name: "Encolhimento", sets: 3, reps: 15 },
+                                    { name: "Prancha", sets: 3, reps: "30-40s" },
+                                    { name: "Abdominal supra banco declinado", sets: 3, reps: 15 }
+                                ]
+                            },
+                            6: {
+                                name: "Full Body + HIIT",
+                                exercises: [
+                                    { name: "Circuito (3x, descanso 1 min):", sets: 3, reps: "" },
+                                    { name: "Agachamento", sets: 1, reps: 15, notes: "parte do circuito" },
+                                    { name: "Flexão", sets: 1, reps: 12, notes: "parte do circuito" },
+                                    { name: "Burpee", sets: 1, reps: 10, notes: "parte do circuito" },
+                                    { name: "Abdominal infra", sets: 1, reps: 15, notes: "parte do circuito" },
+                                    { name: "Esteira: HIIT 15 min", sets: 1, reps: "30s corrida / 1min caminhada" }
+                                ]
+                            },
+                            7: { name: "Descanso", exercises: [] }
+                        }
+                    }
+                    // As outras semanas seriam definidas aqui
+                }
+            },
+            phase2: {
+                title: "Intensificação",
+                cardio: "Bike 15 min HIIT (30s forte/30s leve) + Esteira 25 min (corrida leve alternada com caminhada inclinada)",
+                // Definições completas dos treinos da fase 2
+            },
+            phase3: {
+                title: "Explosão Final",
+                cardio: "Bike 20 min HIIT (40s forte/20s leve) + Esteira 30 min (5 min corrida / 2 min caminhada inclinada)",
+                // Definições completas dos treinos da fase 3
+            }
+        };
+
+        // Frases de motivação
+        const motivationPhrases = [
+            "A persistência é o caminho do êxito. Cada treino te aproxima do seu objetivo!",
+            "O progresso acontece fora da zona de conforto. Continue pushing!",
+            "Não desista! O corpo alcança o que a mente acredita!",
+            "Sua força mental é maior que qualquer obstáculo. Vamos lá!",
+            "Cada gota de suor é um passo em direção aos seus objetivos!",
+            "Hoje é mais um dia para ser melhor que ontem. Você consegue!",
+            "A mudança não acontece da noite para o dia, mas com consistência, os resultados virão!",
+            "Você é mais forte do que pensa. Mostre para si mesma do que é capaz!",
+            "O cansaço de hoje será a energia de amanhã. Não pare!",
+            "Cada repetição conta. Cada série importa. Foco no objetivo!"
+        ];
+
+        // Conquistas
+        const achievements = [
+            { id: 1, day: 7, title: "Primeira Semana!", description: "Você completou sua primeira semana de treinos!", icon: "🏆" },
+            { id: 2, day: 30, title: "Fase 1 Concluída!", description: "Você finalizou a fase de adaptação!", icon: "⭐" },
+            { id: 3, day: 60, title: "Metade do Caminho!", description: "Você chegou na metade do desafio!", icon: "🔥" },
+            { id: 4, day: 90, title: "Desafio Concluído!", description: "Você finalizou os 90 dias de transformação!", icon: "💪" }
+        ];
+
+        // Dados do aplicativo
+        let userData = {
+            name: "Rafaella Ferreira",
+            startDate: new Date(),
+            currentDay: 1,
+            currentPhase: 1,
+            completedDays: [],
+            completedExercises: {},
+            achievements: []
+        };
+
+        // Inicialização do aplicativo
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            initializeApp();
+            setupEventListeners();
+        });
+
+        // Carregar dados do usuário
+        function loadUserData() {
+            const savedData = localStorage.getItem('rafaellaChallengeData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+                userData.startDate = new Date(userData.startDate);
+            }
+        }
+
+        // Salvar dados do usuário
+        function saveUserData() {
+            localStorage.setItem('rafaellaChallengeData', JSON.stringify(userData));
+        }
+
+        // Inicializar aplicativo
+        function initializeApp() {
+            updateDateTime();
+            updateGreeting();
+            updateMotivationPhrase();
+            renderDays();
+            updateProgress();
+            loadWorkoutDetails();
+            checkAchievements();
+            renderAchievements();
+            updateDetailedStats();
+            
+            // Atualizar data de início e término
+            const startDate = userData.startDate;
+            const endDate = new Date(startDate);
+            endDate.setDate(endDate.getDate() + 90);
+            
+            document.getElementById('start-date').textContent = formatDate(startDate);
+            document.getElementById('end-date').textContent = formatDate(endDate);
+        }
+
+        // Atualizar data e hora
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('pt-BR', options);
+            const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            document.getElementById('date-time').textContent = `${dateStr} - ${timeStr}`;
+        }
+
+        // Atualizar saudação
+        function updateGreeting() {
+            const now = new Date();
+            const hour = now.getHours();
+            const greetingEl = document.getElementById('greeting-text');
+            const iconEl = document.getElementById('greeting-icon');
+            
+            if (hour >= 5 && hour < 12) {
+                greetingEl.textContent = 'Bom dia,';
+                iconEl.className = 'fas fa-sun';
+            } else if (hour >= 12 && hour < 18) {
+                greetingEl.textContent = 'Boa tarde,';
+                iconEl.className = 'fas fa-sun';
+            } else {
+                greetingEl.textContent = 'Boa noite,';
+                iconEl.className = 'fas fa-moon';
+            }
+        }
+
+        // Atualizar frase motivacional
+        function updateMotivationPhrase() {
+            const dayIndex = userData.currentDay % motivationPhrases.length;
+            document.getElementById('motivation-text').textContent = motivationPhrases[dayIndex];
+        }
+
+        // Renderizar dias
+        function renderDays() {
+            const daysContainer = document.getElementById('days-container');
+            daysContainer.innerHTML = '';
+            
+            const weekNumber = Math.ceil(userData.currentDay / 7);
+            document.getElementById('week-title').textContent = `Semana ${weekNumber} - Dias ${((weekNumber-1)*7)+1} a ${weekNumber*7}`;
+            
+            for (let i = 1; i <= 7; i++) {
+                const dayNumber = (weekNumber - 1) * 7 + i;
+                if (dayNumber > 90) break;
+                
+                const dayNames = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+                const dayName = dayNames[new Date(userData.startDate.getTime() + ((dayNumber - 1) * 24 * 60 * 60 * 1000)).getDay()];
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                dayElement.dataset.day = dayNumber;
+                
+                if (dayNumber === userData.currentDay) {
+                    dayElement.classList.add('active');
+                }
+                
+                if (userData.completedDays.includes(dayNumber)) {
+                    dayElement.classList.add('completed');
+                }
+                
+                dayElement.innerHTML = `
+                    <div class="day-number">${dayNumber}</div>
+                    <div class="day-name">${dayName}</div>
+                `;
+                
+                daysContainer.appendChild(dayElement);
+            }
+        }
+
+        // Atualizar progresso
+        function updateProgress() {
+            const progressPercent = Math.floor((userData.completedDays.length / 90) * 100);
+            const progressFill = document.getElementById('progress-fill');
+            const detailedProgressFill = document.getElementById('detailed-progress-fill');
+            const progressPercentText = document.getElementById('progress-percent');
+            const completedDaysText = document.getElementById('completed-days');
+            const remainingDaysText = document.getElementById('remaining-days');
+            const detailedCompletedDays = document.getElementById('detailed-completed-days');
+            const detailedRemainingDays = document.getElementById('detailed-remaining-days');
+            
+            progressFill.style.width = `${progressPercent}%`;
+            detailedProgressFill.style.width = `${progressPercent}%`;
+            progressPercentText.textContent = `${progressPercent}%`;
+            completedDaysText.textContent = `${userData.completedDays.length} dias completos`;
+            remainingDaysText.textContent = `${90 - userData.completedDays.length} dias restantes`;
+            detailedCompletedDays.textContent = `${userData.completedDays.length} dias completos`;
+            detailedRemainingDays.textContent = `${90 - userData.completedDays.length} dias restantes`;
+        }
+
+        // Atualizar estatísticas detalhadas
+        function updateDetailedStats() {
+            // Calcular dias consecutivos
+            let consecutiveDays = 0;
+            const sortedDays = [...userData.completedDays].sort((a, b) => a - b);
+            
+            for (let i = 0; i < sortedDays.length; i++) {
+                if (i === 0 || sortedDays[i] === sortedDays[i-1] + 1) {
+                    consecutiveDays++;
+                } else {
+                    break;
+                }
+            }
+            
+            document.getElementById('consecutive-days').textContent = consecutiveDays;
+            document.getElementById('completion-rate').textContent = `${Math.floor((userData.completedDays.length / 90) * 100)}%`;
+            document.getElementById('days-remaining').textContent = 90 - userData.completedDays.length;
+            
+            // Próxima conquista
+            const nextAchievement = achievements.find(a => !userData.achievements.includes(a.id));
+            document.getElementById('next-achievement').textContent = nextAchievement ? `${nextAchievement.day} dias` : 'Todas conquistadas!';
+        }
+
+        // Carregar detalhes do treino
+        function loadWorkoutDetails() {
+            const workoutDetail = document.getElementById('workout-detail');
+            workoutDetail.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+            
+            // Simular carregamento
+            setTimeout(() => {
+                renderWorkoutDetails();
+            }, 500);
+        }
+
+        // Renderizar detalhes do treino
+        function renderWorkoutDetails() {
+            const workoutDetail = document.getElementById('workout-detail');
+            const dayData = workoutPlan[`phase${userData.currentPhase}`].weeks[Math.ceil(userData.currentDay / 7)].days[userData.currentDay % 7 || 7];
+            
+            if (!dayData) {
+                workoutDetail.innerHTML = '<p>Dia de descanso! Aproveite para recuperar as energias.</p>';
+                return;
+            }
+            
+            let exercisesHTML = '';
+            
+            dayData.exercises.forEach(exercise => {
+                const exerciseKey = `${userData.currentDay}-${exercise.name}`;
+                const completedSets = userData.completedExercises[exerciseKey] || [];
+                
+                let setsHTML = '';
+                for (let i = 1; i <= exercise.sets; i++) {
+                    const isChecked = completedSets.includes(i);
+                    setsHTML += `
+                        <div class="set">
+                            <div class="set-info">
+                                <span class="set-number">${i}</span>
+                                <span>${exercise.reps}${exercise.notes ? ' ' + exercise.notes : ''} repetições</span>
+                            </div>
+                            <div class="set-check ${isChecked ? 'checked' : ''}" data-set="${i}">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                exercisesHTML += `
+                    <div class="exercise">
+                        <div class="exercise-header">
+                            <div class="exercise-name">${exercise.name}</div>
+                            <div class="exercise-sets-label">${exercise.sets}x${exercise.reps}</div>
+                        </div>
+                        <div class="exercise-sets">
+                            ${setsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            const isCompleted = userData.completedDays.includes(userData.currentDay);
+            
+            workoutDetail.innerHTML = `
+                <div class="workout-title">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>${dayData.name}</span>
+                </div>
+                
+                <div class="workout-info">
+                    <div class="workout-info-item">
+                        <span>Cardio:</span>
+                        <span>${workoutPlan[`phase${userData.currentPhase}`].cardio}</span>
+                    </div>
+                    <div class="workout-info-item">
+                        <span>Duração:</span>
+                        <span>~1h30min</span>
+                    </div>
+                    <div class="workout-info-item">
+                        <span>Intensidade:</span>
+                        <span>${userData.currentPhase === 1 ? 'Moderada' : userData.currentPhase === 2 ? 'Alta' : 'Muito Alta'}</span>
+                    </div>
+                </div>
+                
+                <div class="exercises">
+                    ${exercisesHTML}
+                </div>
+                
+                <button class="completed-workout" ${isCompleted ? 'disabled' : ''}>
+                    ${isCompleted ? 'Treino Concluído' : 'Marcar treino como concluído'}
+                </button>
+            `;
+            
+            // Adicionar event listeners aos checks
+            document.querySelectorAll('.set-check').forEach(check => {
+                check.addEventListener('click', function() {
+                    const setName = parseInt(this.dataset.set);
+                    const exerciseName = this.closest('.exercise').querySelector('.exercise-name').textContent;
+                    const exerciseKey = `${userData.currentDay}-${exerciseName}`;
+                    
+                    if (!userData.completedExercises[exerciseKey]) {
+                        userData.completedExercises[exerciseKey] = [];
+                    }
+                    
+                    if (this.classList.contains('checked')) {
+                        // Remover da lista de concluídos
+                        userData.completedExercises[exerciseKey] = userData.completedExercises[exerciseKey].filter(s => s !== setName);
+                        this.classList.remove('checked');
+                    } else {
+                        // Adicionar à lista de concluídos
+                        userData.completedExercises[exerciseKey].push(setName);
+                        this.classList.add('checked');
+                    }
+                    
+                    saveUserData();
+                });
+            });
+            
+            // Evento para o botão de concluir treino
+            document.querySelector('.completed-workout').addEventListener('click', function() {
+                userData.completedDays.push(userData.currentDay);
+                saveUserData();
+                updateProgress();
+                updateDetailedStats();
+                renderDays();
+                this.textContent = 'Treino Concluído';
+                this.disabled = true;
+                
+                // Mostrar mensagem de parabéns
+                document.getElementById('modal-text').textContent = 
+                    `Parabéns! Você completou o dia ${userData.currentDay} do desafio! Continue assim!`;
+                document.getElementById('congrats-modal').classList.add('active');
+                
+                // Verificar conquistas
+                checkAchievements();
+            });
+        }
+
+        // Verificar conquistas
+        function checkAchievements() {
+            let newAchievement = null;
+            
+            achievements.forEach(achievement => {
+                if (userData.completedDays.length >= achievement.day && 
+                    !userData.achievements.includes(achievement.id)) {
+                    userData.achievements.push(achievement.id);
+                    newAchievement = achievement;
+                }
+            });
+            
+            if (newAchievement) {
+                saveUserData();
+                renderAchievements();
+                
+                // Mostrar notificação de nova conquista
+                setTimeout(() => {
+                    alert(`🎉 Conquista desbloqueada: ${newAchievement.title}`);
+                }, 1000);
+            }
+        }
+
+        // Renderizar conquistas
+        function renderAchievements() {
+            const achievementsContainer = document.getElementById('achievements-container');
+            achievementsContainer.innerHTML = '';
+            
+            achievements.forEach(achievement => {
+                const isUnlocked = userData.achievements.includes(achievement.id);
+                
+                const achievementEl = document.createElement('div');
+                achievementEl.className = `achievement ${isUnlocked ? 'unlocked' : 'locked'}`;
+                
+                achievementEl.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                    <div class="achievement-desc">${isUnlocked ? 'Conquistado!' : `Complete ${achievement.day} dias`}</div>
+                `;
+                
+                achievementsContainer.appendChild(achievementEl);
+            });
+        }
+
+        // Formatar data
+        function formatDate(date) {
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Atualizar data e hora a cada minuto
+            setInterval(updateDateTime, 60000);
+            
+            // Eventos para as fases
+            document.querySelectorAll('.phase').forEach(phase => {
+                phase.addEventListener('click', function() {
+                    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    userData.currentPhase = parseInt(this.dataset.phase);
+                    saveUserData();
+                    loadWorkoutDetails();
+                });
+            });
+            
+            // Eventos para os dias
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.day')) {
+                    const dayEl = e.target.closest('.day');
+                    document.querySelectorAll('.day').forEach(d => d.classList.remove('active'));
+                    dayEl.classList.add('active');
+                    userData.currentDay = parseInt(dayEl.dataset.day);
+                    saveUserData();
+                    loadWorkoutDetails();
+                }
+            });
+            
+            // Evento para fechar o modal
+            document.getElementById('modal-confirm').addEventListener('click', function() {
+                document.getElementById('congrats-modal').classList.remove('active');
+            });
+            
+            // Eventos para a navegação inferior
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.dataset.target;
+                    
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.app-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    document.getElementById(target).classList.add('active');
+                    
+                    // Atualizar estatísticas se for a aba de progresso
+                    if (target === 'progress-content') {
+                        updateDetailedStats();
+                    }
+                });
+            });
+            
+            // Evento para o botão de reiniciar
+            document.getElementById('reset-button').addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja reiniciar o desafio? Todos os seus progressos serão perdidos.')) {
+                    userData = {
+                        name: "Rafaella Ferreira",
+                        startDate: new Date(),
+                        currentDay: 1,
+                        currentPhase: 1,
+                        completedDays: [],
+                        completedExercises: {},
+                        achievements: []
+                    };
+                    
+                    saveUserData();
+                    initializeApp();
+                    
+                    alert('Desafio reiniciado com sucesso!');
+                }
+            });
+            
+            // Evento para o botão de exportar dados
+            document.getElementById('export-button').addEventListener('click', function() {
+                const dataStr = JSON.stringify(userData, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = 'desafio-90-dias-rafaella.json';
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                alert('Dados exportados com sucesso!');
+            });
+        }
+    </script>
+</body>
+</html>
